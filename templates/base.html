@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }} · {{ site.tagline }}{% endblock %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+  <header class="wrap site-header">
+    <a href="#top" class="wordmark">{{ site.name }}</a>
+    <nav class="nav-links" aria-label="Sections">
+      {% for anchor, label in nav %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <a href="#get" class="btn btn-primary btn-sm">Build your own</a>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap site-footer">
+    <span class="wordmark wordmark-sm">{{ site.name }}</span>
+    <span class="face-label">{{ site.tagline }} · Fonts under the SIL Open Font License</span>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% macro screen(file, alt, cls="") -%}
+<div class="screen {{ cls }}"><img class="face-img" src="{{ url_for('static', filename='img/screens/' ~ file) }}" alt="{{ alt }}" width="1920" height="480" loading="lazy"></div>
+{%- endmacro %}
+
+{% block content %}
+
+<!-- HERO -->
+<section id="top" class="wrap hero">
+  <div class="stack hero-copy">
+    <span class="eyebrow">An 8.8-inch day clock</span>
+    <h1 class="hero-h1">See the whole day, not just the time.</h1>
+    <p class="lead">Lineal Time lays your day out as a line, morning to midnight, with your schedule on it. One look tells you how much is behind you, what's next, and how long until it starts.</p>
+    <div class="actions">
+      <a href="#get" class="btn btn-primary">Build your own</a>
+      <a href="#faces" class="btn btn-secondary">See the nine faces</a>
+    </div>
+  </div>
+</section>
+
+<!-- HERO SCREEN: cycles through the faces -->
+<section class="hero-screen-section" aria-label="Faces preview">
+  <div class="hero-screen-inner">
+    <div class="hero-screen" data-hero data-cycle-seconds="5">
+      {% for f in hero_faces %}
+      <img class="face-img hero-img{% if loop.first %} is-active{% endif %}"
+           src="{{ url_for('static', filename='img/screens/' ~ f.img) }}"
+           alt="{{ f.name }} face" width="1920" height="480"
+           data-name="{{ f.name }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      {% endfor %}
+    </div>
+    <div class="hero-meta">
+      <span class="face-label"><span data-hero-name>{{ hero_faces[0].name }}</span> · Swipe to change face</span>
+      <div class="dots" role="group" aria-label="Choose a face">
+        {% for f in hero_faces %}
+        <button type="button" class="dot{% if loop.first %} is-active{% endif %}" data-dot="{{ loop.index0 }}" aria-label="Show {{ f.name }}"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE DAY AS A LINE -->
+<section id="line" class="section wrap">
+  <div class="split">
+    <div class="stack split-a">
+      <span class="eyebrow">The day as a line</span>
+      <h2 class="h2">A clock that shows where you are in the day.</h2>
+      <p class="body-lg muted">An ordinary clock tells you what time it is. Lineal Time runs the day from left to right and moves "now" along it, so you can feel how much of the day is left without doing the sums.</p>
+    </div>
+    <div class="split-b day-demo" data-now>
+      <div class="card day-card">
+        <div class="day-card-head">
+          <span class="eyebrow">Today, right now</span>
+          <span class="now-time"><span data-now-time>4:45</span><span class="now-mer" data-now-mer>PM</span></span>
+        </div>
+        <div class="ticks">
+          <span>6 AM</span><span>9</span><span>Noon</span><span>3</span><span>6</span><span>9</span><span>Midnight</span>
+        </div>
+        <div class="track">
+          <div class="track-fill" data-now-fill style="width: 59.72%"></div>
+          <div class="track-dot" data-now-dot style="left: 59.72%"></div>
+          <div class="event event-past" style="left: 5.6%; width: 5.6%"></div>
+          <div class="event-label" style="left: 5.6%">Physio</div>
+          <div class="event" style="left: 88.9%; width: 11.1%"></div>
+          <div class="event-label event-label-next" style="right: 0">Night shift</div>
+        </div>
+      </div>
+      <div class="grid grid-3 stats">
+        <div class="stat"><span class="stat-value" data-now-past>60%</span><span class="stat-note">of today is behind you</span></div>
+        <div class="stat"><span class="stat-value">Night shift</span><span class="stat-note">is next, at 10:00 PM</span></div>
+        <div class="stat"><span class="stat-value" data-now-until>5h 15m</span><span class="stat-note">until it starts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACES -->
+<section id="faces" class="section wrap">
+  <div class="section-head split-head">
+    <div class="stack narrow">
+      <span class="eyebrow">The faces</span>
+      <h2 class="h2">Nine faces, one swipe apart.</h2>
+    </div>
+    <p class="muted side-note">From a glowing hue ruler to a split-flap departure board, pick the face that suits the room and the mood. Sun Arc and Lunar Phase use real astronomy for your time zone.</p>
+  </div>
+  <div class="grid grid-2 faces-grid">
+    {% for f in faces %}
+    <figure class="figure">
+      {{ screen(f.img, f.name ~ " face", "screen-sm") }}
+      <figcaption>
+        <span class="fig-title">{{ f.name }}</span>
+        <span class="fig-text">{{ f.text }}</span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="section wrap">
+  <div class="stack section-head intro">
+    <span class="eyebrow">Your calendar on it</span>
+    <h2 class="h2">Your schedule, on the line.</h2>
+    <p class="body-lg muted">Link up to three Google calendars. Events for the coming week appear on every face in each calendar's colour, with what's next and how long until it starts written underneath.</p>
+  </div>
+  {{ screen("08b_calendar.png", "The Calendar screen, showing one linked calendar and a QR code for linking another", "screen-lg block-gap") }}
+  <div class="grid grid-4">
+    {% for s in calendar_steps %}
+    <div class="card card-sm">
+      {% if s.num %}<span class="step-num">{{ s.num }}</span>{% else %}<span class="eyebrow">{{ s.label }}</span>{% endif %}
+      <span class="card-title">{{ s.title }}</span>
+      <span class="card-text">{{ s.text }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="split split-center reminders">
+    <div class="stack split-a tight">
+      <span class="eyebrow">Reminders</span>
+      <h3 class="h3">Add your own, right on the clock.</h3>
+      <p class="muted body-md">Drag across the day to choose when. Pick a label, a colour, a repeat (Once, Weekdays or Daily) and an alert at the start or 10 minutes before. Alerts appear as a banner you tap away.</p>
+    </div>
+    <div class="stack split-b-wide tight">
+      {{ screen("09_add_reminder.png", "Adding a reminder by dragging across the day", "screen-sm") }}
+      {{ screen("19_alert_banner.png", "A reminder alert banner on the Spectrum Ruler face", "screen-sm") }}
+    </div>
+  </div>
+</section>
+
+<!-- DAY AND NIGHT -->
+<section id="night" class="section night">
+  <div class="night-band">
+    <div class="wrap">
+      <div class="stack section-head intro night-head">
+        <span class="face-label night-label">Day and night</span>
+        <h2 class="h2">Calm at night. Bright in the morning.</h2>
+        <p class="body-lg muted">From 10 PM a dim red Nightstand face takes over by itself. Tap it to step the brightness between 10, 25 and 50 %. At your alarm time the screen goes to full brightness and says Good morning: a gentle light alarm, with no sound.</p>
+      </div>
+      <div class="grid grid-2 night-grid">
+        <figure class="figure">
+          {{ screen("16_nightstand.png", "The Nightstand face: red time on black with the alarm marked", "screen-sm screen-night") }}
+          <figcaption>
+            <span class="fig-title">Nightstand · 10 PM until 30 minutes after your alarm</span>
+            <span class="fig-text">Red on black, dim enough to sleep beside.</span>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          {{ screen("14_alarm.png", "The Good morning light alarm at full brightness", "screen-sm screen-night") }}
+          <figcaption>
+            <span class="fig-title">Good morning · at your alarm time</span>
+            <span class="fig-text">Full brightness, no sound. Then the day face comes back.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMPLE TO LIVE WITH -->
+<section id="simple" class="section wrap">
+  <div class="stack section-head intro">
+    <span class="eyebrow">Simple to live with</span>
+    <h2 class="h2">No buttons. No app. The whole screen is the clock.</h2>
+  </div>
+  <div class="grid grid-4 block-gap">
+    {% for g in gestures %}
+    <div class="card card-sm gesture">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="{{ g.path }}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="eyebrow">{{ g.label }}</span>
+      <span class="gesture-does">{{ g.does }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {{ screen("08_settings.png", "The Settings screen: time, Wi-Fi, calendar, clock format, night mode and night brightness", "screen-lg block-gap") }}
+  <div class="grid grid-2 grid-gap-24">
+    <div class="card card-lg">
+      <span class="eyebrow">Setup</span>
+      <span class="card-title-lg">Done on the clock itself.</span>
+      <span class="card-text-lg">A welcome screen, a list of nearby Wi-Fi networks, an on-screen keyboard and a time-zone picker. No phone app, no account. Time comes from the internet once it's online, or set it by hand.</span>
+    </div>
+    <div class="card card-lg">
+      <span class="eyebrow">Updates over Wi-Fi</span>
+      <span class="card-title-lg">Keeps itself up to date, safely.</span>
+      <span class="card-text-lg">A new version runs on trial first. If it doesn't start properly or can't reconnect to Wi-Fi within three minutes, the clock goes back to the last good version on its own.</span>
+      <span class="status-ok"><span class="status-dot"></span>Automatic rollback</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="section wrap">
+  <div class="split">
+    <div class="stack split-a">
+      <span class="eyebrow">Private by design</span>
+      <h2 class="h2">No cloud. No account. No tracking.</h2>
+    </div>
+    <dl class="split-b-privacy rows">
+      {% for k, v in privacy %}
+      <div class="row"><dt class="eyebrow row-key">{{ k }}</dt><dd class="row-val">{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="section wrap">
+  <div class="stack section-head specs-head">
+    <span class="eyebrow">Hardware and specs</span>
+    <h2 class="h2">Off-the-shelf parts, one codebase.</h2>
+  </div>
+  <dl class="grid grid-2 specs">
+    {% for k, v in specs %}
+    <div class="row spec-row"><dt class="eyebrow row-key">{{ k }}</dt><dd class="row-val">{{ v }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p class="footnote">Wi-Fi setup, calendar and updates over Wi-Fi are on the ESP32-P4 version. On the Raspberry Pi, the clock uses the Pi's own network and system time.</p>
+</section>
+
+<!-- CTA -->
+<section id="get" class="section wrap">
+  <div class="cta">
+    <div class="cta-bars" data-bars aria-hidden="true">
+      {% for i in range(48) %}<span class="bar"></span>{% endfor %}
+    </div>
+    <div class="cta-body">
+      <div class="stack narrow">
+        <h2 class="cta-title">Time, laid out.</h2>
+        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel and an ESP32-P4 kit or a Raspberry Pi.{% if site.cta_text %} {{ site.cta_text }}{% endif %}</p>
+      </div>
+      <div class="actions">
+        <a href="#specs" class="btn btn-primary">Build your own</a>
+        {% if site.repo_url %}<a href="{{ site.repo_url }}" class="btn btn-tertiary">View the code</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+{% endblock %}
