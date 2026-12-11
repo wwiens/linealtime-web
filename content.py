@@ -14,7 +14,7 @@ SITE = {
     # Open questions from the brief: set these once decided.
     # When None, the CTA text/button falls back or is hidden.
     "cta_text": None,  # e.g. "Kits ship in March. $149 including the panel."
-    "repo_url": None,  # e.g. "https://github.com/you/lineal-time"
+    "repo_url": "https://github.com/wwiens/linealtime",
 }
 
 NAV = [
@@ -110,13 +110,14 @@ PRIVACY = [
     ("Setup pages", "Only exist while you have that screen open, and only on your home network."),
 ]
 
+# (label, value) or (label, link text, URL)
 SPECS = [
     ("Display", "Waveshare 8.8-inch DSI touch panel, 1920 × 480 landscape"),
-    ("Option A", "Waveshare ESP32-P4 module dev kit (16 MB flash, 32 MB PSRAM), Wi-Fi 6 through its ESP32-C6"),
-    ("Option B", "Raspberry Pi 3B+ or 4 with Raspberry Pi OS Lite"),
+    ("Board", "Waveshare ESP32-P4 module dev kit (16 MB flash, 32 MB PSRAM), Wi-Fi 6 through its ESP32-C6"),
     ("Power", "USB-C, 5 V; the panel needs at least 0.43 A"),
     ("Wi-Fi", "2.4 GHz"),
     ("Calendars", "Up to 3 Google calendars, by private iCal link"),
-    ("Updates", "Over Wi-Fi with automatic rollback (ESP32)"),
-    ("Software", "One UI codebase for both boards, built with LVGL"),
+    ("Updates", "Over Wi-Fi with automatic rollback"),
+    ("Software", "Built with LVGL"),
+    ("Source", "github.com/wwiens/linealtime", "https://github.com/wwiens/linealtime"),
 ]

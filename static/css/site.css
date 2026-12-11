@@ -275,3 +275,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* Hero swipe/tap: keep vertical scroll, stop image dragging. */
 .hero-screen { touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .hero-img { -webkit-user-drag: none; pointer-events: none; }
+
+.footer-link { color: var(--ink-muted); text-decoration: none; }
+.footer-link:hover { color: var(--accent); }

@@ -6,6 +6,9 @@
   <title>{% block title %}{{ site.name }} · {{ site.tagline }}{% endblock %}</title>
   <meta name="description" content="{{ site.description }}">
   <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='favicon-32.png') }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -26,7 +29,7 @@
 
   <footer class="wrap site-footer">
     <span class="wordmark wordmark-sm">{{ site.name }}</span>
-    <span class="face-label">{{ site.tagline }} · Fonts under the SIL Open Font License</span>
+    <span class="face-label">{% if site.repo_url %}<a href="{{ site.repo_url }}" class="footer-link">GitHub</a> · {% endif %}{{ site.tagline }} · Fonts under the SIL Open Font License</span>
   </footer>
 
   {% block scripts %}{% endblock %}

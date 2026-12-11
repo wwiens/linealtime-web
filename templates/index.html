@@ -208,14 +208,13 @@
 <section id="specs" class="section wrap">
   <div class="stack section-head specs-head">
     <span class="eyebrow">Hardware and specs</span>
-    <h2 class="h2">Off-the-shelf parts, one codebase.</h2>
+    <h2 class="h2">Two off-the-shelf parts.</h2>
   </div>
   <dl class="grid grid-2 specs">
-    {% for k, v in specs %}
-    <div class="row spec-row"><dt class="eyebrow row-key">{{ k }}</dt><dd class="row-val">{{ v }}</dd></div>
+    {% for row in specs %}
+    <div class="row spec-row"><dt class="eyebrow row-key">{{ row[0] }}</dt><dd class="row-val">{% if row[2] %}<a href="{{ row[2] }}">{{ row[1] }}</a>{% else %}{{ row[1] }}{% endif %}</dd></div>
     {% endfor %}
   </dl>
-  <p class="footnote">Wi-Fi setup, calendar and updates over Wi-Fi are on the ESP32-P4 version. On the Raspberry Pi, the clock uses the Pi's own network and system time.</p>
 </section>
 
 <!-- CTA -->
@@ -227,11 +226,11 @@
     <div class="cta-body">
       <div class="stack narrow">
         <h2 class="cta-title">Time, laid out.</h2>
-        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel and an ESP32-P4 kit or a Raspberry Pi.{% if site.cta_text %} {{ site.cta_text }}{% endif %}</p>
+        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel and an ESP32-P4 kit.{% if site.cta_text %} {{ site.cta_text }}{% endif %}</p>
       </div>
       <div class="actions">
         <a href="#specs" class="btn btn-primary">Build your own</a>
-        {% if site.repo_url %}<a href="{{ site.repo_url }}" class="btn btn-tertiary">View the code</a>{% endif %}
+        {% if site.repo_url %}<a href="{{ site.repo_url }}" class="btn btn-tertiary">View on GitHub</a>{% endif %}
       </div>
     </div>
   </div>

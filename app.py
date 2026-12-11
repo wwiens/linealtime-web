@@ -8,7 +8,7 @@ In production (Railway) gunicorn serves it; see railway.json.
 
 import os
 
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
 
 import content
 
@@ -31,6 +31,12 @@ def home():
         privacy=content.PRIVACY,
         specs=content.SPECS,
     )
+
+
+@app.route("/favicon.ico")
+def favicon():
+    # Some browsers and crawlers ask for /favicon.ico directly.
+    return send_from_directory(app.static_folder, "favicon-32.png", mimetype="image/png")
 
 
 if __name__ == "__main__":

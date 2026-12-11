@@ -22,9 +22,9 @@ Open http://127.0.0.1:5000.
 
 ## Still to decide
 
-Set these in `content.SITE` once known:
+Set this in `content.SITE` once known:
 
 - `cta_text`: kit, finished clock or open-source build; price and availability.
-- `repo_url`: shows a "View the code" button in the CTA when set.
+- `repo_url`: the clock's code repository; shown as "View on GitHub" in the CTA and in the footer.
 
 Source material: `clockline-website-brief.md` and the design mock `Lineal Time website - Lineal Time · Home.html`.
